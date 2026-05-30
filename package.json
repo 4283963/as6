@@ -1,0 +1,20 @@
+{
+  "name": "collaborative-docs",
+  "version": "1.0.0",
+  "description": "腾讯文档风格的多人协作冲突检测系统",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:client": "npm run dev --workspace=@collab/client",
+    "dev:server": "npm run dev --workspace=@collab/server",
+    "dev:all": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "build": "npm run build --workspaces --if-present",
+    "start": "npm run start --workspace=@collab/server"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.3.3"
+  }
+}
